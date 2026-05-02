@@ -17,46 +17,19 @@ This project audits twelve off-the-shelf ImageNet-pretrained vision models — i
 ## Pipeline
 
 ```mermaid
-flowchart TB
-    subgraph Inputs["5 distribution-shift datasets"]
-        direction LR
-        D1[ImageNet val<br/>50K · 1000 cls]
-        D2[ImageNet-V2<br/>10K · 1000 cls]
-        D3[ImageNet-A<br/>7.5K · 200 cls]
-        D4[ImageNet-R<br/>30K · 200 cls]
-        D5[ImageNet-C<br/>15 corruptions × 5 sev]
-    end
+flowchart TD
+    A["<b>5 distribution-shift datasets</b><br/>ImageNet val · ImageNet-V2 · ImageNet-A<br/>ImageNet-R · ImageNet-C (15 corruptions × 5 sev)"]
+    B["<b>12 ImageNet-pretrained models</b><br/>ResNet-50 V1/V2 · ResNet-101 · ConvNeXt T/S<br/>EfficientNet B0/B4 · ViT-B · ViT-L · ViT-B SWAG<br/>Swin-T · MaxViT-T"]
+    C["<b>Per-model, per-dataset arrays</b><br/>per-class accuracy<br/>per-sample correctness<br/>per-sample confidence"]
+    D["<b>Cross-model analysis</b><br/>Sample-level universality + perm null<br/>Class-level universality under shift<br/>Selective prediction · AURC<br/>Calibration · ECE"]
+    E["<b>report.pdf + 13 figures</b>"]
 
-    subgraph Backbones["12 ImageNet-pretrained models"]
-        direction LR
-        M1[ResNet-50 V1/V2<br/>ResNet-101]
-        M2[ConvNeXt T/S]
-        M3[EfficientNet B0/B4]
-        M4[ViT-B · ViT-L<br/>ViT-B SWAG]
-        M5[Swin-T · MaxViT-T]
-    end
+    A ==> C
+    B ==> D
+    C ==> E
+    D ==> E
 
-    subgraph Recorded["Per-model, per-dataset arrays"]
-        direction LR
-        E1[per-class accuracy]
-        E2[per-sample correctness]
-        E3[per-sample confidence]
-    end
-
-    subgraph Analyses["Cross-model analysis"]
-        direction LR
-        A1[Sample-level<br/>universality + perm null]
-        A2[Class-level<br/>universality under shift]
-        A3[Selective prediction<br/>AURC · coverage-risk]
-        A4[Calibration<br/>ECE · reliability]
-    end
-
-    Inputs ==> Backbones
-    Backbones ==> Recorded
-    Recorded ==> Analyses
-    Analyses ==> Output[report.pdf<br/>+ 13 figures]
-
-    style Output fill:#2d3748,color:#fff,stroke:#1a202c,stroke-width:2px
+    style E fill:#2d3748,color:#fff,stroke:#1a202c,stroke-width:2px
 ```
 
 ## Headline findings
