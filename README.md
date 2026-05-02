@@ -1,20 +1,34 @@
+<div align="center">
+
 # How Universal Are ImageNet Failure Modes?
 
-A cross-architectural audit of 12 ImageNet-pretrained vision models on five distribution-shift datasets.
+### A Cross-Architectural Audit of 12 Vision Models on Five Distribution Shifts
 
-📄 **[Read the full report (PDF)](report.pdf)**
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Report](https://img.shields.io/badge/📄_full_report-PDF-red.svg)](report.pdf)
+[![Last Commit](https://img.shields.io/github/last-commit/CodeNinjaSarthak/imagenet-failure-universality)](https://github.com/CodeNinjaSarthak/imagenet-failure-universality/commits/main)
+
+**[📄 Read the full technical report](report.pdf)** · **[📊 View the figures](figures/)** · **[💻 See the code](src/)**
+
+</div>
 
 ---
 
 ## TL;DR
 
-> 7.10% of ImageNet validation images are misclassified by every one of 12 diverse vision architectures simultaneously — a permutation null rejects the chance hypothesis at *p* < 10⁻⁴. Under ImageNet-C corruption at severity 5, this universal-failure rate grows monotonically to 35.9%.
+> **7.10%** of ImageNet validation images are misclassified by every one of 12 diverse vision architectures simultaneously. A permutation null rejects chance at *p* < 10⁻⁴. Under ImageNet-C corruption at severity 5, this universal-failure rate climbs monotonically to **35.9%**.
 
-![Sample-level universal failure on clean ImageNet](figures/fig9_wrongness_histogram.png)
+<div align="center">
+  <img src="figures/fig9_wrongness_histogram.png" alt="Sample-level universal failure on clean ImageNet" width="600"/>
+</div>
 
-This project audits twelve off-the-shelf ImageNet-pretrained vision models — including ResNet, ConvNeXt, EfficientNet, ViT, Swin, MaxViT, and a SWAG-pretrained ViT — on five distribution-shift settings: clean ImageNet, ImageNet-V2, ImageNet-A, ImageNet-R, and ImageNet-C. Beyond aggregate top-1 accuracy, I measure per-image agreement on errors, calibration, and selective-prediction quality, and find several patterns that aggregate metrics obscure.
+This project audits twelve off-the-shelf ImageNet-pretrained vision models — ResNet, ConvNeXt, EfficientNet, ViT, Swin, MaxViT, and a SWAG-pretrained ViT — across five distribution-shift settings. Beyond aggregate top-1 accuracy, I measure per-image agreement on errors, calibration, and selective-prediction quality, surfacing patterns that aggregate metrics obscure.
 
-## Pipeline
+---
+
+## 🔬 Pipeline
 
 ```mermaid
 flowchart TD
@@ -32,66 +46,79 @@ flowchart TD
     style E fill:#2d3748,color:#fff,stroke:#1a202c,stroke-width:2px
 ```
 
-## Headline findings
+---
+
+## 🎯 Headline findings
+
+| # | Finding | Key number |
+|---|---------|------------|
+| 1 | **Sample-level failure universality** on clean ImageNet — a specific subset of validation images defeats every architecture | **7.10%** (3,551 images) |
+| 2 | **Universality grows monotonically with corruption severity** across all 12 ImageNet-C corruption types tested | **35.9%** at severity 5 |
+| 3 | **Sample- and class-level universality dissociate** — class-level falls as sample-level rises | **23 → 5** classes |
+| 4 | **Confidence collapses on ImageNet-A** — only the SWAG ViT-B retains a usable selective-prediction signal | **AURC 0.46** vs. 0.87–0.99 |
 
 **1. Sample-level failure universality on clean ImageNet.**
-A specific 7.10% of the validation set (3,551 images) is misclassified by every one of 12 architecturally distinct models. The wrongness-count distribution is bimodal — most images are classified correctly by all models or wrongly by all of them, with a sparse middle. Mean pairwise error-set Jaccard similarity is 0.57 across the 66 model pairs.
+The wrongness-count distribution is bimodal — most images are classified correctly by all 12 models or wrongly by all of them, with a sparse middle. Mean pairwise error-set Jaccard similarity: **0.57** across the 66 model pairs.
 
 **2. Universality grows monotonically with corruption severity.**
-On ImageNet-C, the universal-failure fraction climbs from 7.1% (clean) to 12.3% (severity 1) to 20.5% (severity 3) to 35.9% (severity 5), averaged across 12 corruption types where ≥7 models have data. Every corruption type confirms the trend.
+On ImageNet-C, the universal-failure fraction climbs from 7.1% (clean) → 12.3% (severity 1) → 20.5% (severity 3) → **35.9%** (severity 5), averaged across 12 corruption types. Every corruption type confirms the trend.
 
 **3. Sample- and class-level universality dissociate.**
-The number of classes appearing in every model's bottom-50 falls from 23 (clean) to 5.1 (severity 5) — opposite the sample-level direction. Hardness becomes *less* concentrated by class but *more* concentrated by image as corruption increases.
+Classes appearing in every model's bottom-50 fall from 23 (clean) → 5.1 (severity 5) — *opposite* the sample-level direction. Hardness becomes **less concentrated by class but more concentrated by image** as corruption increases.
 
 **4. Off-the-shelf confidence is shift-specific.**
-On ImageNet-A, three of four contrast models cannot improve their error rate by abstaining (AURC 0.87–0.99). The SWAG-pretrained ViT-B is the lone exception (AURC 0.46) — but on synthetic ImageNet-C noise, SWAG's robustness *vanishes* (top-1 35% vs. 58% for the supervised ViT-B). Pretraining transfers to natural shifts, not to all shifts.
+On ImageNet-A, three of four contrast models can't improve their error rate by abstaining (AURC 0.87–0.99). The SWAG-pretrained ViT-B is the lone exception (AURC 0.46) — but on synthetic ImageNet-C noise, SWAG's robustness *vanishes* (top-1 35% vs. 58% for the supervised ViT-B). **Pretraining transfers to natural shifts, not to all shifts.**
 
-## Repository structure
+---
+
+## 📁 Repository structure
 
 ```
 imagenet-failure-universality/
-├── README.md                        ← you are here
-├── report.pdf                       ← full technical report (8 pages)
-├── requirements.txt
-├── LICENSE
+├── 📄 report.pdf                       Full technical report (8 pages)
+├── 📋 README.md                        (you are here)
+├── 📃 LICENSE                          MIT
+├── 📦 requirements.txt
 │
-├── notebooks/                       ← one per dataset, runnable end-to-end
+├── 📓 notebooks/                       One per dataset, runnable end-to-end
 │   ├── 01_evaluate_baseline.ipynb
 │   ├── 02_evaluate_imagenet_a.ipynb
 │   ├── 03_evaluate_imagenet_r.ipynb
 │   └── 04_evaluate_imagenet_c.ipynb
 │
-├── src/                             ← shared utilities imported by notebooks
-│   ├── models.py                    ← model loading + transforms
-│   ├── metrics.py                   ← ECE, Gini, AURC, per-class stats
-│   └── wnid_mapping.py              ← WNID → ImageNet class-index mapping
+├── 🐍 src/                             Shared utilities imported by notebooks
+│   ├── models.py                       Model loading + transforms
+│   ├── metrics.py                      ECE, Gini, AURC, per-class stats
+│   └── wnid_mapping.py                 WNID → ImageNet class-index mapping
 │
-├── analysis/                        ← standalone analysis scripts
-│   ├── parse_data.py                ← load saved per-class / per-sample arrays
-│   ├── universality_analysis.py     ← universal failure + permutation null
-│   ├── generate_baseline_figures.py ← regenerate fig1–fig8
-│   ├── generate_extra_figures.py    ← regenerate fig9–fig11
-│   └── integrate_imagenet_c.py      ← integrate ImageNet-C results
+├── 🔬 analysis/                        Standalone analysis scripts
+│   ├── parse_data.py                   Load saved per-class / per-sample arrays
+│   ├── universality_analysis.py        Universal failure + permutation null
+│   ├── generate_baseline_figures.py    Regenerate fig1–fig8
+│   ├── generate_extra_figures.py       Regenerate fig9–fig11
+│   └── integrate_imagenet_c.py         Integrate ImageNet-C results
 │
-├── data/                            ← processed results (small, in-repo)
-│   ├── parsed.npz                   ← all per-class / per-sample arrays
-│   ├── c_leaderboard.csv            ← ImageNet-C mCE table
-│   ├── c_wrongness.csv              ← universal-failure fractions
+├── 📊 data/                            Processed results (small, in-repo)
+│   ├── parsed.npz                      All per-class / per-sample arrays
+│   ├── c_leaderboard.csv               ImageNet-C mCE table
 │   └── ...
 │
-└── figures/                         ← all 13 figure PDFs from the report
+└── 🖼️ figures/                          All 13 figure PDFs from the report
 ```
 
-## Reproducing the analysis
+---
 
-The figures and headline findings can be reproduced from the saved arrays in `data/` without re-running models:
+## 🚀 Quick start
+
+The figures and headline findings can be reproduced from `data/` **without re-running models**:
 
 ```bash
-git clone https://github.com/[your-username]/imagenet-failure-universality.git
+git clone https://github.com/CodeNinjaSarthak/imagenet-failure-universality.git
 cd imagenet-failure-universality
 pip install -r requirements.txt
-python analysis/universality_analysis.py    # prints all headline numbers
-python analysis/generate_extra_figures.py   # regenerates fig9–fig11
+
+python analysis/universality_analysis.py     # prints all headline numbers
+python analysis/generate_extra_figures.py    # regenerates fig9–fig11
 ```
 
 To re-run model evaluation from scratch (requires GPU, several hours):
@@ -100,33 +127,64 @@ To re-run model evaluation from scratch (requires GPU, several hours):
 export IMAGENET_DATA_ROOT=/path/to/your/imagenet/datasets
 export IMAGENET_RESULTS_ROOT=/path/to/save/results
 jupyter notebook notebooks/01_evaluate_baseline.ipynb
-# ...repeat for 02, 03, 04
+# repeat for 02, 03, 04
 ```
 
-## Datasets
+---
 
-The raw images are not redistributed. Download from the original sources:
+## 📚 Datasets
 
-| Dataset | Source |
+Raw images are not redistributed. Download from the original sources:
+
+| Dataset | Source | Size |
+|---|---|---|
+| ImageNet | [image-net.org](https://www.image-net.org) | 50K val · 1000 cls |
+| ImageNet-V2 | [modestyachts/ImageNetV2](https://github.com/modestyachts/ImageNetV2) | 10K · 1000 cls |
+| ImageNet-A | [hendrycks/natural-adv-examples](https://github.com/hendrycks/natural-adv-examples) | 7.5K · 200 cls |
+| ImageNet-R | [hendrycks/imagenet-r](https://github.com/hendrycks/imagenet-r) | 30K · 200 cls |
+| ImageNet-C | [zenodo.org/record/2235448](https://zenodo.org/record/2235448) | 15 corr × 5 sev |
+
+---
+
+## 🧠 Models
+
+All twelve models load from `torchvision` pretrained weights. See [`src/models.py`](src/models.py) for exact checkpoint identifiers.
+
+Three deliberate contrast pairs separate architecture from training-recipe and pretraining effects:
+
+| Contrast | What it isolates |
 |---|---|
-| ImageNet | https://www.image-net.org |
-| ImageNet-V2 | https://github.com/modestyachts/ImageNetV2 |
-| ImageNet-A | https://github.com/hendrycks/natural-adv-examples |
-| ImageNet-R | https://github.com/hendrycks/imagenet-r |
-| ImageNet-C | https://zenodo.org/record/2235448 |
+| **ResNet-50 V1 vs. V2** | Training recipe (label smoothing + RandAugment in V2) |
+| **EfficientNet-B0 vs. B4** | Model scale |
+| **ViT-B/16 supervised vs. SWAG** | Weakly-supervised pretraining (Instagram hashtags) |
 
-## Models
+---
 
-All twelve models are loaded from torchvision pretrained weights. See `src/models.py` for the exact checkpoint identifiers. Three deliberate contrast pairs let me separate architecture from training-recipe and pretraining effects:
+## 📖 Citation
 
-- **ResNet-50 V1 vs. V2** — same architecture, recipe ablation (label smoothing + RandAugment in V2)
-- **EfficientNet-B0 vs. B4** — scale ablation
-- **ViT-B/16 supervised vs. ViT-B/16 SWAG** — same architecture, weakly-supervised pretraining ablation
+If you find this work useful, please cite:
 
-## Acknowledgments
+```bibtex
+@misc{chauhan2026universality,
+  title  = {How Universal Are ImageNet Failure Modes? A Cross-Architectural Audit of 12 Vision Models on Five Distribution Shifts},
+  author = {Chauhan, Sarthak},
+  year   = {2026},
+  howpublished = {\url{https://github.com/CodeNinjaSarthak/imagenet-failure-universality}},
+}
+```
 
-Built on PyTorch and torchvision. Computations performed on [your compute setup]. This report and codebase were prepared with writing assistance from a large-language-model coding assistant; all numerical results, figures, and citations were independently verified by the author.
+---
 
-## License
+## 🙏 Acknowledgments
 
-MIT. See [LICENSE](LICENSE).
+Built on [PyTorch](https://pytorch.org) and [torchvision](https://github.com/pytorch/vision). Model evaluation performed on [your compute setup]. This report and codebase were prepared with writing assistance from a large-language-model coding assistant; all numerical results, figures, and citations were independently verified by the author.
+
+---
+
+<div align="center">
+
+**[⬆ Back to top](#how-universal-are-imagenet-failure-modes)**
+
+📄 [Report](report.pdf) · 📊 [Figures](figures/) · 💻 [Code](src/) · 📓 [Notebooks](notebooks/)
+
+</div>
