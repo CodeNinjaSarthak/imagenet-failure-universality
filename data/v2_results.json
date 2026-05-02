@@ -1,0 +1,36 @@
+{
+  "sample_level": {
+    "n_universal_wrong": 3551,
+    "frac_universal_wrong": 0.07102,
+    "n_wrong_at_least_one": 19221,
+    "n_wrong_ge_11": 4894,
+    "n_wrong_ge_10": 5856,
+    "n_wrong_ge_9": 6735,
+    "n_wrong_ge_6": 9461,
+    "mean_pairwise_jaccard": 0.5710940895489685,
+    "mean_pairwise_containment": 0.7849696242585205,
+    "jaccard_range": [
+      0.45673475020701076,
+      0.6721867131512687
+    ]
+  },
+  "class_level_baseline": {
+    "n_universal_bottom50": 23,
+    "union_size": 92,
+    "mean_pairwise_overlap": 37.71212121212121,
+    "top50_universal": 10,
+    "top50_union": 144,
+    "top50_pairwise": 28.954545454545453
+  },
+  "permutation_null": {
+    "baseline_observed": 23,
+    "null_uniform_mean": 0.0,
+    "null_uniform_max": 0,
+    "p_uniform": 0.0,
+    "null_boot_mean": 0.0583,
+    "p_boot": 0.0,
+    "v2_observed": 5,
+    "v2_null_mean": 0.0,
+    "v2_p": 0.0
+  }
+}
