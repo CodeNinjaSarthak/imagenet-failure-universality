@@ -1,0 +1,23 @@
+{
+  "samples_universal_wrong": 3551,
+  "frac_samples_universal_wrong": 0.07102,
+  "samples_universal_correct": 30779,
+  "frac_samples_universal_correct": 0.61558,
+  "min_pairwise_jaccard_baseline": 0.45673475020701076,
+  "max_pairwise_jaccard_baseline": 0.6721867131512687,
+  "wrongness_distribution": {
+    "0": 30779,
+    "1": 3850,
+    "2": 2127,
+    "3": 1549,
+    "4": 1191,
+    "5": 1043,
+    "6": 951,
+    "7": 911,
+    "8": 864,
+    "9": 879,
+    "10": 962,
+    "11": 1343,
+    "12": 3551
+  }
+}
