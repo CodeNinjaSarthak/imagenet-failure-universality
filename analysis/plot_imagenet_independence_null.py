@@ -2,9 +2,8 @@
 
 from pathlib import Path
 
-import pandas as pd
 import matplotlib.pyplot as plt
-
+import pandas as pd
 
 # ============================================================
 # PATHS
@@ -124,8 +123,8 @@ ax.text(
 # ------------------------------------------------------------
 
 ax.text(
-    0.5,
-    0.025,
+    1.0,
+    0.12,
     f"Enrichment = {enrichment:.2e}×",
     transform=ax.transAxes,
     ha="center",

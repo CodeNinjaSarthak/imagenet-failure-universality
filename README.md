@@ -1,16 +1,16 @@
 <div align="center">
 
-# How Universal Are ImageNet Failure Modes?
+# When Models Fail Together: Measuring Cross-Model Failure Universality in Image Classification
 
-### A Cross-Architectural Audit of 12 Vision Models on Five Distribution Shifts
+### An Empirical Audit of 12 Vision Models Across Five Distribution Shifts
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Report](https://img.shields.io/badge/📄_full_report-PDF-red.svg)](report.pdf)
-[![Last Commit](https://img.shields.io/github/last-commit/CodeNinjaSarthak/imagenet-failure-universality)](https://github.com/CodeNinjaSarthak/imagenet-failure-universality/commits/main)
 
-**[📄 Read the full technical report](report.pdf)** · **[📊 View the figures](figures/)** · **[💻 See the code](src/)**
+**[📊 View the figures](figures/)** · **[💻 See the code](src/)**
+
+*Anonymous submission — WACV 2027 Datasets Track (Paper #3761)*
 
 </div>
 
@@ -18,13 +18,13 @@
 
 ## TL;DR
 
-> **7.10%** of ImageNet validation images are misclassified by every one of 12 diverse vision architectures simultaneously. A permutation null rejects chance at *p* < 10⁻⁴. Under ImageNet-C corruption at severity 5, this universal-failure rate climbs monotonically to **35.9%**.
+> **7.10%** of ImageNet validation images are misclassified by every one of 12 diverse vision architectures simultaneously. Under ImageNet-C corruption at severity 5, this universal-failure rate climbs to **35.9%** — while the number of universally-hard semantic classes *falls* from 23 to 5.08 over the same conditions.
 
 <div align="center">
-  <img src="figures/fig9_wrongness_histogram.png" alt="Sample-level universal failure on clean ImageNet" width="600"/>
+  <img src="figures/imagenet_observed_vs_independence_null.png" alt="Clean ImageNet universal failures vs. independence null" width="600"/>
 </div>
 
-This project audits twelve off-the-shelf ImageNet-pretrained vision models — ResNet, ConvNeXt, EfficientNet, ViT, Swin, MaxViT, and a SWAG-pretrained ViT — across five distribution-shift settings. Beyond aggregate top-1 accuracy, I measure per-image agreement on errors, calibration, and selective-prediction quality, surfacing patterns that aggregate metrics obscure.
+This project audits twelve off-the-shelf ImageNet-pretrained vision models — ResNet, ConvNeXt, EfficientNet, ViT, Swin, MaxViT, and a SWAG-pretrained ViT — across five distribution-shift settings. Beyond aggregate top-1 accuracy, we measure per-image agreement on errors, calibration, and selective-prediction quality, surfacing patterns that aggregate metrics obscure.
 
 ---
 
@@ -35,8 +35,7 @@ flowchart TD
     A["<b>5 distribution-shift datasets</b><br/>ImageNet val · ImageNet-V2 · ImageNet-A<br/>ImageNet-R · ImageNet-C (15 corruptions × 5 sev)"]
     B["<b>12 ImageNet-pretrained models</b><br/>ResNet-50 V1/V2 · ResNet-101 · ConvNeXt T/S<br/>EfficientNet B0/B4 · ViT-B · ViT-L · ViT-B SWAG<br/>Swin-T · MaxViT-T"]
     C["<b>Per-model, per-dataset arrays</b><br/>per-class accuracy<br/>per-sample correctness<br/>per-sample confidence"]
-    D["<b>Cross-model analysis</b><br/>Sample-level universality + perm null<br/>Class-level universality under shift<br/>Selective prediction · AURC<br/>Calibration · ECE"]
-    E["<b>report.pdf + 13 figures</b>"]
+    D["<b>Cross-model analysis</b><br/>Sample-level universality + independence null<br/>Class-level universality under shift<br/>Selective prediction · AURC<br/>Calibration · ECE"]
 
     A ==> C
     B ==> D
@@ -52,22 +51,22 @@ flowchart TD
 
 | # | Finding | Key number |
 |---|---------|------------|
-| 1 | **Sample-level failure universality** on clean ImageNet — a specific subset of validation images defeats every architecture | **7.10%** (3,551 images) |
-| 2 | **Universality grows monotonically with corruption severity** across all 12 ImageNet-C corruption types tested | **35.9%** at severity 5 |
-| 3 | **Sample- and class-level universality dissociate** — class-level falls as sample-level rises | **23 → 5** classes |
-| 4 | **Confidence collapses on ImageNet-A** — only the SWAG ViT-B retains a usable selective-prediction signal | **AURC 0.46** vs. 0.87–0.99 |
+| 1 | **Sample-level failure universality** on clean ImageNet — a specific subset of validation images defeats every architecture | **7.102%** (3,551 images) |
+| 2 | **Universality grows monotonically with corruption severity**, pooled across matched blur/digital/weather conditions | **35.90%** at severity 5 |
+| 3 | **Sample- and class-level universality dissociate** — class-level falls as sample-level rises | **23 → 5.08** classes |
+| 4 | **Observed overlap vastly exceeds an independence null** built from marginal error rates alone | enrichment **2.67×10⁷** |
 
 **1. Sample-level failure universality on clean ImageNet.**
-The wrongness-count distribution is bimodal — most images are classified correctly by all 12 models or wrongly by all of them, with a sparse middle. Mean pairwise error-set Jaccard similarity: **0.57** across the 66 model pairs.
+The wrongness-count distribution is bimodal — most images are classified correctly by all 12 models or wrongly by all of them, with a sparse middle region.
 
 **2. Universality grows monotonically with corruption severity.**
-On ImageNet-C, the universal-failure fraction climbs from 7.1% (clean) → 12.3% (severity 1) → 20.5% (severity 3) → **35.9%** (severity 5), averaged across 12 corruption types. Every corruption type confirms the trend.
+Pooled across matched blur, digital, and weather ImageNet-C conditions, the universal-failure fraction climbs from 7.10% (clean) → 12.32% (severity 1) → 20.51% (severity 3) → **35.90%** (severity 5).
 
 **3. Sample- and class-level universality dissociate.**
-Classes appearing in every model's bottom-50 fall from 23 (clean) → 5.1 (severity 5) — *opposite* the sample-level direction. Hardness becomes **less concentrated by class but more concentrated by image** as corruption increases.
+Classes appearing in every model's bottom-50 fall from 23 (clean) → 5.08 (severity 5) — *opposite* the sample-level direction. Hardness becomes less concentrated by class but more concentrated by image as corruption increases.
 
-**4. Off-the-shelf confidence is shift-specific.**
-On ImageNet-A, three of four contrast models can't improve their error rate by abstaining (AURC 0.87–0.99). The SWAG-pretrained ViT-B is the lone exception (AURC 0.46) — but on synthetic ImageNet-C noise, SWAG's robustness *vanishes* (top-1 35% vs. 58% for the supervised ViT-B). **Pretraining transfers to natural shifts, not to all shifts.**
+**4. Marginal error rates alone cannot explain the overlap.**
+On clean ImageNet, an independence null predicts an expected universal-failure rate of 2.66×10⁻⁹ against an observed 7.102% — an enrichment of 2.67×10⁷. The same qualitative excess holds across matched ImageNet-C conditions.
 
 ---
 
@@ -75,7 +74,6 @@ On ImageNet-A, three of four contrast models can't improve their error rate by a
 
 ```
 imagenet-failure-universality/
-├── 📄 report.pdf                       Full technical report (8 pages)
 ├── 📋 README.md                        (you are here)
 ├── 📃 LICENSE                          MIT
 ├── 📦 requirements.txt
@@ -88,7 +86,7 @@ imagenet-failure-universality/
 │
 ├── 🐍 src/                             Shared utilities imported by notebooks
 │   ├── models.py                       Model loading + transforms
-│   ├── metrics.py                      ECE, Gini, AURC, per-class stats
+│   ├── metrics.py                       ECE, Gini, AURC, per-class stats
 │   ├── universality.py                 Cross-model failure-universality metrics (reusable, numpy-only)
 │   └── wnid_mapping.py                 WNID → ImageNet class-index mapping
 │
@@ -102,8 +100,8 @@ imagenet-failure-universality/
 │   ├── parse_data.py                   Load saved per-class / per-sample arrays
 │   ├── universality_analysis.py        Universal failure + permutation null
 │   ├── independence_null_validation.py Reproduces the paper's universal-failure numbers from data/parsed.npz
-│   ├── generate_baseline_figures.py    Regenerate fig1–fig8
-│   ├── generate_extra_figures.py       Regenerate fig9–fig11
+│   ├── generate_baseline_figures.py    Regenerate main-text figures
+│   ├── generate_extra_figures.py       Regenerate supplementary figures
 │   └── integrate_imagenet_c.py         Integrate ImageNet-C results
 │
 ├── 📊 data/                            Processed results (small, in-repo)
@@ -111,7 +109,7 @@ imagenet-failure-universality/
 │   ├── c_leaderboard.csv               ImageNet-C mCE table
 │   └── ...
 │
-└── 🖼️ figures/                          All 13 figure PDFs from the report
+└── 🖼️ figures/                          All figure PDFs
 ```
 
 ---
@@ -121,12 +119,12 @@ imagenet-failure-universality/
 The figures and headline findings can be reproduced from `data/` **without re-running models**:
 
 ```bash
-git clone https://github.com/CodeNinjaSarthak/imagenet-failure-universality.git
+git clone <ANONYMIZED_REPO_URL>
 cd imagenet-failure-universality
 pip install -r requirements.txt
 
 python analysis/universality_analysis.py     # prints all headline numbers
-python analysis/generate_extra_figures.py    # regenerates fig9–fig11
+python analysis/generate_extra_figures.py    # regenerates supplementary figures
 ```
 
 To re-run model evaluation from scratch (requires GPU, several hours):
@@ -213,6 +211,7 @@ matrix, and runs the same functions documented above.
 ### Tests
 
 ```bash
+pip install pytest
 pytest tests/test_universality.py
 ```
 
@@ -248,14 +247,15 @@ Three deliberate contrast pairs separate architecture from training-recipe and p
 
 ## 📖 Citation
 
-If you find this work useful, please cite:
+This work is under double-blind review. A full citation will be provided upon acceptance. In the interim, please reference:
 
 ```bibtex
-@misc{chauhan2026universality,
-  title  = {How Universal Are ImageNet Failure Modes? A Cross-Architectural Audit of 12 Vision Models on Five Distribution Shifts},
-  author = {Chauhan, Sarthak},
-  year   = {2026},
-  howpublished = {\url{https://github.com/CodeNinjaSarthak/imagenet-failure-universality}},
+@misc{anonymous2026universality,
+  title        = {When Models Fail Together: Measuring Cross-Model Failure Universality in Image Classification},
+  author       = {Anonymous},
+  year         = {2026},
+  howuploaded  = {WACV 2027 Datasets Track submission, Paper \#3761},
+  note         = {Code available at <ANONYMIZED_REPO_URL>}
 }
 ```
 
@@ -263,14 +263,14 @@ If you find this work useful, please cite:
 
 ## 🙏 Acknowledgments
 
-Built on [PyTorch](https://pytorch.org) and [torchvision](https://github.com/pytorch/vision). Model evaluation performed on [your compute setup]. This report and codebase were prepared with writing assistance from a large-language-model coding assistant; all numerical results, figures, and citations were independently verified by the author.
+Built on [PyTorch](https://pytorch.org) and [torchvision](https://github.com/pytorch/vision). This codebase were prepared with writing assistance from a large-language-model coding assistant; all numerical results, figures, and citations were independently verified.
 
 ---
 
 <div align="center">
 
-**[⬆ Back to top](#how-universal-are-imagenet-failure-modes)**
+**[⬆ Back to top](#when-models-fail-together-measuring-cross-model-failure-universality-in-image-classification)**
 
-📄 [Report](report.pdf) · 📊 [Figures](figures/) · 💻 [Code](src/) · 📓 [Notebooks](notebooks/) · 🧰 [Toolkit](#-universality-toolkit-srcuniversalitypy)
+ 📊 [Figures](figures/) · 💻 [Code](src/) · 📓 [Notebooks](notebooks/) · 🧰 [Toolkit](#-universality-toolkit-srcuniversalitypy)
 
 </div>
