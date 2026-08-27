@@ -1,0 +1,13 @@
+model,accuracy,error_rate
+convnext_small,0.83494,0.16506
+convnext_tiny,0.81972,0.18028
+efficientnet_b0,0.77536,0.22464
+efficientnet_b4,0.83314,0.16686
+maxvit_t,0.83256,0.16744
+resnet101,0.772,0.228
+resnet50_v1,0.75972,0.24028
+resnet50_v2,0.80704,0.19296
+swin_t,0.81062,0.18938
+vit_b_16,0.80898,0.19102
+vit_b_16_swag,0.81806,0.18194
+vit_l_16,0.79504,0.20496

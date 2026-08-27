@@ -1,0 +1,522 @@
+[
+  {
+    "category": "noise",
+    "corruption": "gaussian_noise",
+    "severity": 1,
+    "n_models": 4,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101",
+      "vit_l_16"
+    ],
+    "wrongness_histogram": [
+      25866,
+      6357,
+      4448,
+      4429,
+      8900
+    ],
+    "n_universal_wrong": 8900,
+    "n_universal_correct": 25866
+  },
+  {
+    "category": "noise",
+    "corruption": "gaussian_noise",
+    "severity": 3,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      14841,
+      8415,
+      8457,
+      18287
+    ],
+    "n_universal_wrong": 18287,
+    "n_universal_correct": 14841
+  },
+  {
+    "category": "noise",
+    "corruption": "gaussian_noise",
+    "severity": 5,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      1554,
+      3115,
+      7184,
+      38147
+    ],
+    "n_universal_wrong": 38147,
+    "n_universal_correct": 1554
+  },
+  {
+    "category": "noise",
+    "corruption": "impulse_noise",
+    "severity": 1,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      22557,
+      8522,
+      6814,
+      12107
+    ],
+    "n_universal_wrong": 12107,
+    "n_universal_correct": 22557
+  },
+  {
+    "category": "noise",
+    "corruption": "impulse_noise",
+    "severity": 3,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      14266,
+      9079,
+      8571,
+      18084
+    ],
+    "n_universal_wrong": 18084,
+    "n_universal_correct": 14266
+  },
+  {
+    "category": "noise",
+    "corruption": "impulse_noise",
+    "severity": 5,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      1491,
+      3199,
+      6928,
+      38382
+    ],
+    "n_universal_wrong": 38382,
+    "n_universal_correct": 1491
+  },
+  {
+    "category": "noise",
+    "corruption": "shot_noise",
+    "severity": 1,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      26026,
+      6952,
+      5725,
+      11297
+    ],
+    "n_universal_wrong": 11297,
+    "n_universal_correct": 26026
+  },
+  {
+    "category": "noise",
+    "corruption": "shot_noise",
+    "severity": 3,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      13680,
+      8387,
+      8629,
+      19304
+    ],
+    "n_universal_wrong": 19304,
+    "n_universal_correct": 13680
+  },
+  {
+    "category": "noise",
+    "corruption": "shot_noise",
+    "severity": 5,
+    "n_models": 3,
+    "n_samples": 50000,
+    "models": [
+      "convnext_tiny",
+      "efficientnet_b0",
+      "resnet101"
+    ],
+    "wrongness_histogram": [
+      1938,
+      3473,
+      6936,
+      37653
+    ],
+    "n_universal_wrong": 37653,
+    "n_universal_correct": 1938
+  },
+  {
+    "category": "weather",
+    "corruption": "brightness",
+    "severity": 1,
+    "n_models": 8,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16",
+      "vit_b_16_swag"
+    ],
+    "wrongness_histogram": [
+      29421,
+      5008,
+      2531,
+      1899,
+      1558,
+      1407,
+      1584,
+      2047,
+      4545
+    ],
+    "n_universal_wrong": 4545,
+    "n_universal_correct": 29421
+  },
+  {
+    "category": "weather",
+    "corruption": "brightness",
+    "severity": 3,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      28317,
+      5133,
+      2792,
+      2062,
+      1862,
+      1725,
+      2212,
+      5897
+    ],
+    "n_universal_wrong": 5897,
+    "n_universal_correct": 28317
+  },
+  {
+    "category": "weather",
+    "corruption": "brightness",
+    "severity": 5,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      22459,
+      6469,
+      3518,
+      2676,
+      2422,
+      2288,
+      2790,
+      7378
+    ],
+    "n_universal_wrong": 7378,
+    "n_universal_correct": 22459
+  },
+  {
+    "category": "weather",
+    "corruption": "fog",
+    "severity": 1,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      24342,
+      6644,
+      3347,
+      2448,
+      2109,
+      2127,
+      2405,
+      6578
+    ],
+    "n_universal_wrong": 6578,
+    "n_universal_correct": 24342
+  },
+  {
+    "category": "weather",
+    "corruption": "fog",
+    "severity": 3,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      16379,
+      8559,
+      4543,
+      3349,
+      2866,
+      2865,
+      3389,
+      8050
+    ],
+    "n_universal_wrong": 8050,
+    "n_universal_correct": 16379
+  },
+  {
+    "category": "weather",
+    "corruption": "fog",
+    "severity": 5,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      5612,
+      6392,
+      5354,
+      4459,
+      5003,
+      5098,
+      6007,
+      12075
+    ],
+    "n_universal_wrong": 12075,
+    "n_universal_correct": 5612
+  },
+  {
+    "category": "weather",
+    "corruption": "frost",
+    "severity": 1,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      24004,
+      5988,
+      3369,
+      2607,
+      2239,
+      2154,
+      2568,
+      7071
+    ],
+    "n_universal_wrong": 7071,
+    "n_universal_correct": 24004
+  },
+  {
+    "category": "weather",
+    "corruption": "frost",
+    "severity": 3,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      10592,
+      6581,
+      4631,
+      3905,
+      3598,
+      3774,
+      4562,
+      12357
+    ],
+    "n_universal_wrong": 12357,
+    "n_universal_correct": 10592
+  },
+  {
+    "category": "weather",
+    "corruption": "frost",
+    "severity": 5,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      7106,
+      5721,
+      4567,
+      4108,
+      4100,
+      4239,
+      5435,
+      14724
+    ],
+    "n_universal_wrong": 14724,
+    "n_universal_correct": 7106
+  },
+  {
+    "category": "weather",
+    "corruption": "snow",
+    "severity": 1,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      20646,
+      6551,
+      3961,
+      3061,
+      2639,
+      2615,
+      2994,
+      7533
+    ],
+    "n_universal_wrong": 7533,
+    "n_universal_correct": 20646
+  },
+  {
+    "category": "weather",
+    "corruption": "snow",
+    "severity": 3,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      11805,
+      6666,
+      4797,
+      3837,
+      3472,
+      3635,
+      4488,
+      11300
+    ],
+    "n_universal_wrong": 11300,
+    "n_universal_correct": 11805
+  },
+  {
+    "category": "weather",
+    "corruption": "snow",
+    "severity": 5,
+    "n_models": 7,
+    "n_samples": 50000,
+    "models": [
+      "convnext_small",
+      "efficientnet_b4",
+      "maxvit_t",
+      "resnet50",
+      "resnet50_v2",
+      "swin_t",
+      "vit_b_16"
+    ],
+    "wrongness_histogram": [
+      5020,
+      5000,
+      4252,
+      3695,
+      3763,
+      4196,
+      5606,
+      18468
+    ],
+    "n_universal_wrong": 18468,
+    "n_universal_correct": 5020
+  }
+]

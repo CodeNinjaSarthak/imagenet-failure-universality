@@ -1,0 +1,16 @@
+# Core
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+
+# Deep learning (for re-running model evaluation)
+torch>=2.0
+torchvision>=0.15
+
+# Notebook utilities
+jupyter>=1.0
+tqdm>=4.65
+
+# Optional: experiment tracking (notebooks contain wandb hooks but it's not required)
+# wandb>=0.15

@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets
+.env
+.env.*
+*.key
+*credentials*
+
+# wandb
+wandb/
+
+# Raw data (should never be committed)
+*.tar
+*.tar.gz
+ILSVRC2012_img_val/
+imagenet_a/
+imagenet_r/
+imagenet_c/
+imagenetv2/
+baseline/
+meta.mat
+imagenet_class_index.json
+
+# Large model artifacts
+*.pt
+*.pth
+*.bin
+*.safetensors
+**/c_logits_*.pt
+**/c_labels_*.pt
+
+# Per-(model,dataset) per-sample arrays (regenerable)
+**/*_per_sample_*.npy
+**/*_logits_*.npy
+**/*_per_class_accuracy_vector_*.npy
+**/c_correctness_*.npy
+**/c_confidences_*.npy
+**/c_predictions_*.npy
+
+# Per-run output directories on Drive/disk
+Research_Results/
+**/c_per_class_stats_*.csv
+**/c_calibration_bins_*.csv
+**/c_summary_*.csv
+**/c_all_slices_*.csv
+**/c_CE_*.csv
+
+# LaTeX build artifacts (keep .tex and .pdf, drop the rest)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# OS-specific
+*.app
+.Spotlight-V100
+.Trashes

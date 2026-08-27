@@ -1,0 +1,24 @@
+{
+  "univ_failure_pct_by_severity": {
+    "clean": 7.1,
+    "s1_mean": 12.322,
+    "s3_mean": 20.509666666666668,
+    "s5_mean": 35.896
+  },
+  "class_univ_count_by_severity": {
+    "clean": 23,
+    "s1_mean": 15.666666666666666,
+    "s3_mean": 11.333333333333334,
+    "s5_mean": 5.083333333333333
+  },
+  "swag_noise_weakness": {
+    "vit_b_16_top1_noise": 57.86,
+    "vit_b_16_swag_top1_noise": 35.44
+  },
+  "ece_polarity_no_flip_on_C": {
+    "RN50_V1_clean": 0.039,
+    "RN50_V1_C_avg": 0.09525,
+    "RN50_V2_clean": 0.41,
+    "RN50_V2_C_avg": 0.232
+  }
+}

@@ -1,0 +1,2 @@
+observed_count,observed_rate,analytic_null_rate,analytic_expected_count,permutation_mean_rate,permutation_mean_count,permutation_std_rate,permutation_std_count,permutation_q025_rate,permutation_q975_rate,permutation_q025_count,permutation_q975_count,absolute_excess_rate,analytic_enrichment,permutation_trials_at_least_observed,monte_carlo_p_value,n_models,n_images,n_permutations
+3551,0.07102,2.6632868923061645e-09,0.00013316434461530823,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0710199973367131,26666297.27543289,0,9.999000099990002e-05,12,50000,10000
