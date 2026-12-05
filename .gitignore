@@ -87,3 +87,22 @@ Research_Results/
 *.app
 .Spotlight-V100
 .Trashes
+data/imagenet_val
+data/imagenet-c/
+data/audit_blind_key*.csv
+data/annot*_sheet.csv
+data/adjudicated_labels*.csv
+data/model_count_sensitivity_all_subsets.csv
+data/audit_adjudication_needed.csv
+data/audit_blind_sheet.csv
+data/audit_images_blind/
+data/revision_c/
+.DS_Store
+analysis/revision_out/universal_failure_top5_preds.npy
+
+# Diagrams and tabular/compressed outputs (regenerable locally)
+*.png
+*.pdf
+*.npz
+*.csv
+figs_new/

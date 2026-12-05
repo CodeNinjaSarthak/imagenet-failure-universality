@@ -1,0 +1,14 @@
+{
+  "logit_ens_total_errors": 7761,
+  "logit_w10_correct": 44,
+  "logit_w10_total": 963,
+  "logit_w11_correct": 18,
+  "logit_w11_total": 1356,
+  "logit_frac_errors_universal": 0.44517459090323414,
+  "softmax_ens_total_errors": 7734,
+  "softmax_w10_correct": 51,
+  "softmax_w10_total": 963,
+  "softmax_w11_correct": 15,
+  "softmax_w11_total": 1356,
+  "softmax_frac_errors_universal": 0.44672873028187227
+}

@@ -19,6 +19,16 @@ ALL_MODELS: list[str] = [
     'vit_l_16',
 ]
 
+# 'resnet50' is the checkpoint identifier used inside this file, but the
+# saved correctness/accuracy data (e.g. data/model_order.npy and analysis/*.py) use
+# 'resnet50_v1' for the same model. Both names refer to the same checkpoint
+# (ResNet50_Weights.IMAGENET1K_V1). This alias lets get_model_and_weights()
+# accept either name so this module stays consistent with the rest of the
+# codebase without renaming ALL_MODELS (which other code may key off of).
+_NAME_ALIASES: dict[str, str] = {
+    'resnet50_v1': 'resnet50',
+}
+
 MODEL_BATCH_SIZES: dict[str, int] = {
     'resnet50':        512,
     'resnet50_v2':     512,
@@ -52,7 +62,9 @@ def get_model_and_weights(model_name: str) -> tuple:
 
     Args:
         model_name: One of the 12 supported model identifiers. See ``ALL_MODELS``
-            for the full list.
+            for the full list. ``'resnet50_v1'`` is also accepted as an alias
+            for ``'resnet50'`` (the name used elsewhere in this codebase,
+            e.g. in ``data/model_order.npy`` and ``analysis/*.py``).
 
     Returns:
         A 3-tuple of ``(model, weights_enum, transform)`` where ``transform``
@@ -66,7 +78,7 @@ def get_model_and_weights(model_name: str) -> tuple:
     Supported models
     ----------------
     Core suite:
-        ``resnet50``        – ResNet50_Weights.IMAGENET1K_V1 (anchor / reference)
+        ``resnet50`` (alias ``resnet50_v1``) – ResNet50_Weights.IMAGENET1K_V1 (anchor / reference)
         ``resnet50_v2``     – ResNet50_Weights.IMAGENET1K_V2 (recipe ablation)
         ``convnext_small``  – ConvNeXt_Small_Weights.IMAGENET1K_V1
         ``efficientnet_b4`` – EfficientNet_B4_Weights.IMAGENET1K_V1 (380 px input)
@@ -83,6 +95,8 @@ def get_model_and_weights(model_name: str) -> tuple:
         ``efficientnet_b0`` – EfficientNet_B0_Weights.IMAGENET1K_V1
         ``convnext_tiny``   – ConvNeXt_Tiny_Weights.IMAGENET1K_V1
     """
+    model_name = _NAME_ALIASES.get(model_name, model_name)
+
     if model_name == 'resnet50':
         # Anchor baseline — standard V1 checkpoint; Resize(256) -> CenterCrop(224)
         w = models.ResNet50_Weights.IMAGENET1K_V1
@@ -179,7 +193,8 @@ def get_model_and_weights(model_name: str) -> tuple:
     else:
         raise ValueError(
             f"Model '{model_name}' not configured. "
-            f"Valid options: {', '.join(ALL_MODELS)}"
+            f"Valid options: {', '.join(ALL_MODELS)} "
+            f"(aliases: {', '.join(_NAME_ALIASES)})"
         )
 
     return m, w, t
